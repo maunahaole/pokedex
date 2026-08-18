@@ -1,0 +1,62 @@
+[
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 1,
+  "fields": {
+    "pokemon_type": "electric",
+    "name": "Pikachu",
+    "level": 6,
+    "description": "Story Unknown",
+    "captured": true,
+    "date_captured": "2026-08-17T02:35:50.909Z"
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 2,
+  "fields": {
+    "pokemon_type": "fire",
+    "name": "Charmander",
+    "level": 10,
+    "description": "Story Unknown",
+    "captured": false,
+    "date_captured": null
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 3,
+  "fields": {
+    "pokemon_type": "Normal",
+    "name": "Rattata",
+    "level": 6,
+    "description": "this is a rat",
+    "captured": true,
+    "date_captured": "2026-08-17T03:16:12Z"
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 6,
+  "fields": {
+    "pokemon_type": "Electric",
+    "name": "Pikachu",
+    "level": 15,
+    "description": "Yellow shocking fuzzball",
+    "captured": true,
+    "date_captured": "2026-08-18T00:41:58.948Z"
+  }
+},
+{
+  "model": "pokemon_app.pokemon",
+  "pk": 11,
+  "fields": {
+    "pokemon_type": "Normal",
+    "name": "Moltres",
+    "level": 5,
+    "description": "Story Unknown",
+    "captured": false,
+    "date_captured": null
+  }
+}
+]

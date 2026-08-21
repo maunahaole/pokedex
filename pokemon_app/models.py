@@ -49,6 +49,15 @@ class Pokemon(models.Model):
         default=None
     )
     
+    moves = models.ManyToManyField(
+        "move_app.Move",
+        related_name="pokemon"
+    )
+    
+    class Meta:
+        # "Pokemon" is invariant — without this Django's admin shows "Pokemons"
+        verbose_name_plural = "pokemon"
+
     def __str__(self):
         return f"< Pokemon | {self.name} >"
     

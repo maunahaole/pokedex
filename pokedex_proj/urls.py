@@ -15,8 +15,29 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.http import HttpResponse
+import math
+
+def hello(request):
+    return HttpResponse("Hello, World")
+    # return HttpResponse(f"<prev>{request.headers}</prev>")
+    
+# Function Based View
+
+def area_square(request, width):
+    return HttpResponse(width**2)
+
+def area_circle(request, radius):
+    return  HttpResponse(math.pi*(radius**2))
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('',hello),
+    path('square/<int:width>/',area_square),
+    path('circle/<int:radius>/',area_circle),
+    path('api/v1/pokemon/', include("pokemon_app.urls")),
+    path('api/v1/moves/', include("move_app.urls")),
 ]

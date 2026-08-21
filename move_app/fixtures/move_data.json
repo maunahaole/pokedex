@@ -1,0 +1,32 @@
+[
+{
+  "model": "move_app.move",
+  "pk": 1,
+  "fields": {
+    "name": "Spit Fire",
+    "accuracy": 70,
+    "pp": 20,
+    "power": 80
+  }
+},
+{
+  "model": "move_app.move",
+  "pk": 2,
+  "fields": {
+    "name": "Jump High",
+    "accuracy": 70,
+    "pp": 20,
+    "power": 80
+  }
+},
+{
+  "model": "move_app.move",
+  "pk": 3,
+  "fields": {
+    "name": "Psychic",
+    "accuracy": 70,
+    "pp": 20,
+    "power": 80
+  }
+}
+]

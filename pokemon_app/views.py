@@ -4,6 +4,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status as s
 from django.shortcuts import get_object_or_404
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 # Class Views
 
 class AllPokemon(APIView):
@@ -11,6 +12,8 @@ class AllPokemon(APIView):
     #axios.post => def post()
     #axios.put => def put()
     #axios.delete => def delete()
+    
+    permission_classes =[IsAuthenticatedOrReadOnly]
     
     def get(self, request):
         # Goal is to return all Pokemon from DB
@@ -31,6 +34,8 @@ class AllPokemon(APIView):
     
 class APokemon(APIView):
     
+    permission_classes =[IsAuthenticatedOrReadOnly]
+    
     #not an endpoint, helper function
     def retrieve_pokemon(self, id):
         if isinstance(id, int):
@@ -39,7 +44,7 @@ class APokemon(APIView):
             pokemon=get_object_or_404(Pokemon, name__iexact=id)
         return pokemon
     
-    
+    #not logged in
     def get(self, request, id):
         # look up the pokemon by id
         # SELECT * FROM pokemon WHERE id=id
@@ -47,6 +52,7 @@ class APokemon(APIView):
         ser_pokemon=PokemonSerializer(pokemon)
         return Response(ser_pokemon.data)
     
+    #logged in
     def put(self, request, id):
         pokemon = self.retrieve_pokemon(id)
         ser_pokemon = PokemonSerializer(pokemon, data=request.data, partial=True)
@@ -55,8 +61,12 @@ class APokemon(APIView):
             return Response(ser_pokemon.data, status=s.HTTP_200_OK)
         else:
             return Response(ser_pokemon.errors, status=s.HTTP_400_BAD_REQUEST)
-        
+    
+    #logged in    
     def delete(self, request, id):
         pokemon = self.retrieve_pokemon(id)
         pokemon.delete()
         return Response(None, status=s.HTTP_204_NO_CONTENT)
+    
+
+    
